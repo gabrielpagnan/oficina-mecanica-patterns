@@ -25,20 +25,6 @@ class OrcamentoComDescontoMaoDeObraTest {
 
     private OrdemServico os;
 
-    /**
-     * Subtotal de R$ 200,00, com R$ 80,00 de mão de obra cobrada:
-     * <pre>
-     * - Óleo (PECA)                         40,00
-     * - Pacote Revisão                     130,00
-     *   - Pacote Freios                     80,00
-     *     - Pastilha (PECA)                 50,00
-     *     - Troca das pastilhas (SERVICO)   30,00  &lt;- cobrada
-     *   - Alinhamento (SERVICO)             50,00  &lt;- cobrada
-     * - Pacote Inspeção (mão de obra inclusa) 30,00
-     *   - Filtro (PECA)                     30,00
-     *   - Inspeção visual (SERVICO)         45,00  &lt;- inclusa, não cobrada
-     * </pre>
-     */
     @BeforeEach
     void montarOrdem() {
         PacoteServico freios = new PacoteServico("Freios");
@@ -169,7 +155,7 @@ class OrcamentoComDescontoMaoDeObraTest {
         ordem.adicionarItem(item("Regulagem", SERVICO, "10.10"));
         ordem.trocarEstrategia(desconto("5"));
 
-        // 5% de 10,10 = 0,505, arredondado para 0,51
+    
         assertEquals(new BigDecimal("9.59"), ordem.calcularTotal());
     }
 
@@ -177,7 +163,7 @@ class OrcamentoComDescontoMaoDeObraTest {
     void arredondaParaBaixoQuandoAbaixoDoMeioCentavo() {
         os.trocarEstrategia(desconto("33.33"));
 
-        // 33,33% de 80,00 = 26,664, arredondado para 26,66
+
         assertEquals(new BigDecimal("173.34"), os.calcularTotal());
     }
 
